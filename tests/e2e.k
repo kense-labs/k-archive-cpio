@@ -1,0 +1,40 @@
+import std;
+import archive_cpio from "..";
+
+fn build_rec(magic: const u8[:], name: const u8[:], payload: const u8[:]) -> u8[>..] {
+    var b = str(magic);
+    // Pad from 6 to 54 (48 zeros)
+    for i in 48 { b.push(48); }
+    // filesize (8 hex, small <16)
+    b.append("0000000");
+    b.push((48 + payload.len) as! u8);
+    // 62..94 (32 zeros)
+    for i in 32 { b.push(48); }
+    // namesize (include NUL, <= 15)
+    let nsz = name.len + 1;
+    b.append("0000000");
+    b.push(if nsz < 10 { (48 + nsz) as! u8 } else { (55 + nsz) as! u8 });
+    // check field 102..110 (8 zeros)
+    b.append("00000000");
+    b.append(name);
+    b.push(0);
+    while (b.len % 4) != 0 { b.push(0); }
+    b.append(payload);
+    while (b.len % 4) != 0 { b.push(0); }
+    return b;
+}
+
+fn main() {
+    var rec = archive_cpio::CpioRecord { .. };
+    let good = build_rec("070701", "a.txt", "hello");
+    assert(archive_cpio::parse_record(good[..], 64, rec) == 0);
+    assert(!rec.is_trailer && rec.name[..] == "a.txt" && rec.file_size == 5);
+
+    let evil = build_rec("070701", "../x", "hi");
+    let rc_e = archive_cpio::parse_record(evil[..], 64, rec);
+    assert(rc_e == 3 && archive_cpio::cpio_diagnostic(rc_e) == "unsafe_path");
+
+    let tr = build_rec("070701", "TRAILER!!!", "");
+    assert(archive_cpio::parse_record(tr[..], 64, rec) == 0 && rec.is_trailer);
+    print("E2E OK");
+}
