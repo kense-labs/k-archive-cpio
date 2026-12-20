@@ -10,9 +10,6 @@ fn hex_nibble(b: u8) -> i64 {
 }
 
 fn parse_hex8(s: const u8[:], off: i64) -> i64, bool {
-    if off + 8 > s.len {
-        return 0, false;
-    }
     var acc: i64 = 0;
     for i in 8 {
         let d = hex_nibble(s[off + i]);

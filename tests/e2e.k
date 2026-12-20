@@ -36,5 +36,20 @@ fn main() {
 
     let tr = build_rec("070701", "TRAILER!!!", "");
     assert(archive_cpio::parse_record(tr[..], 64, rec) == 0 && rec.is_trailer);
+
+    // Invalid magic, lowercase hex, bad hex, max_file cap, missing NUL, truncated payload & diagnostic
+    assert(archive_cpio::parse_record("bad", 64, rec) == 1);
+    var lo = build_rec("070701", "abcdefghi", "");
+    lo[101] = 97; // 'a' = 10
+    assert(archive_cpio::parse_record(lo[..], 64, rec) == 0 && rec.name[..] == "abcdefghi");
+    var bad_hex = build_rec("070701", "a.txt", "hello");
+    bad_hex[61] = 122; // 'z'
+    assert(archive_cpio::parse_record(bad_hex[..], 64, rec) == 2);
+    assert(archive_cpio::parse_record(good[..], 2, rec) == 4);
+    var nonul = build_rec("070701", "a.txt", "hello");
+    nonul[115] = 120; // overwrite NUL
+    assert(archive_cpio::parse_record(nonul[..], 64, rec) == 4);
+    assert(archive_cpio::parse_record(good[..good.len - 4], 64, rec) == 4);
+    assert(archive_cpio::cpio_diagnostic(4) == "truncated_record");
     print("E2E OK");
 }
