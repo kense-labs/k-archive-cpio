@@ -1,6 +1,6 @@
 # k-archive-cpio
 
-K0294 · 系统归档 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0294 · 系统归档 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SVR4 newc (070701) CPIO 归档记录解析器，解码 110 字节 ASCII-hex 头、4 字节对齐填充、TRAILER!!! 哨兵与路径穿越防护。
 
@@ -11,7 +11,7 @@ SVR4 newc (070701) CPIO 归档记录解析器，解码 110 字节 ASCII-hex 头�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_cpio;`：
 
 ```sh
-k add kense-labs/k-archive-cpio --version "^0.1.0"
+k add kense-labs/k-archive-cpio --version "^0.1.1"
 k lock
 k audit
 ```
