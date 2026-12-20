@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_cpio_core;
 
 import std;
 
