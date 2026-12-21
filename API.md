@@ -3,8 +3,12 @@
 建议导入名为 `archive_cpio`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_record(input, options) -> Result
-cpio_diagnostic(error) -> Diagnostic
+parse_record(buf: const u8[:], max_file: i64, out: CpioRecord&) -> i64
+encode_record(name: const u8[:], payload: const u8[:], out: u8[:], out_len: i64&) -> i64
+encode_trailer(out: u8[:], out_len: i64&) -> i64
+extract_data(buf: const u8[:], max_file: i64, rec: CpioRecord&, data: u8[:], out_len: i64&) -> i64
+is_cpio_newc(buf: const u8[:]) -> bool
+cpio_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -48,4 +48,18 @@ fn main() {
             }
         }
     }
+    var enc: u8[256] = [0; 256];
+    var elen: i64 = 0;
+    let erc = archive_cpio::encode_record("src/a.k", "hello", enc, elen);
+    var rec = archive_cpio::CpioRecord { .. };
+    var pay: u8[16] = [0; 16];
+    var plen: i64 = 0;
+    let xrc = archive_cpio::extract_data(enc[0..elen], 64, rec, pay, plen);
+    var tlen: i64 = 0;
+    let trc = archive_cpio::encode_trailer(enc, tlen);
+    var trec = archive_cpio::CpioRecord { .. };
+    let ptrc = archive_cpio::parse_record(enc[0..tlen], 64, trec);
+    let rt_ok = erc == 0 && xrc == 0 && plen == 5 && pay[0..5] == "hello" &&
+                trc == 0 && ptrc == 0 && trec.is_trailer && archive_cpio::is_cpio_newc(enc[0..tlen]);
+    law(idx, true, erc == 0 && xrc == 0, rt_ok);
 }

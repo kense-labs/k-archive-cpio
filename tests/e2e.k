@@ -51,5 +51,17 @@ fn main() {
     assert(archive_cpio::parse_record(nonul[..], 64, rec) == 4);
     assert(archive_cpio::parse_record(good[..good.len - 4], 64, rec) == 4);
     assert(archive_cpio::cpio_diagnostic(4) == "truncated_record");
+
+    // is_cpio_newc, encode_record, encode_trailer, extract_data
+    assert(archive_cpio::is_cpio_newc(good[..]) && !archive_cpio::is_cpio_newc("bad"));
+    var enc: u8[256] = [0; 256];
+    var elen: i64 = 0;
+    assert(archive_cpio::encode_record("src/a.k", "hello", enc, elen) == 0 && elen > 110);
+    var pay: u8[16] = [0; 16];
+    var plen: i64 = 0;
+    assert(archive_cpio::extract_data(enc[0..elen], 64, rec, pay, plen) == 0);
+    assert(plen == 5 && pay[0..5] == "hello" && rec.name[..] == "src/a.k");
+    assert(archive_cpio::encode_trailer(enc, elen) == 0);
+    assert(archive_cpio::parse_record(enc[0..elen], 64, rec) == 0 && rec.is_trailer);
     print("E2E OK");
 }

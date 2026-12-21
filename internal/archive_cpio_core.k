@@ -21,6 +21,26 @@ inline fn parse_hex8(s: const u8[:], off: i64) -> i64, bool {
     return acc, true;
 }
 
+inline fn write_hex8(buf: u8[:], off: i64, v: i64) {
+    var shift: i64 = 28;
+    for i in 8 {
+        let nib = (v >> shift) & 0xf;
+        buf[off + i] = (if nib < 10 { 48 + nib } else { 55 + nib }) as! u8;
+        shift -= 4;
+    }
+}
+
 inline fn align4(n: i64) -> i64 {
     return (n + 3) & (~3);
+}
+
+inline fn has_dotdot(s: const u8[:]) -> bool {
+    var i: i64 = 0;
+    while i + 1 < s.len {
+        if s[i] == 46 && s[i + 1] == 46 {
+            return true;
+        }
+        i += 1;
+    }
+    return false;
 }

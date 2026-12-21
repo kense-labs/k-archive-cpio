@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-SVR4 newc (070701) CPIO 归档记录解析器，解码 110 字节 ASCII-hex 头、4 字节对齐填充、TRAILER!!! 哨兵与路径穿越防护。
+SVR4 newc (070701) CPIO 归档记录编解码器（支持 `parse_record`、`encode_record`、`encode_trailer`、`extract_data`、`is_cpio_newc`），解码与生成 110 字节 ASCII-hex 头、4 字节对齐填充、TRAILER!!! 哨兵与路径穿越防护。
 
 ## 架构设计
 

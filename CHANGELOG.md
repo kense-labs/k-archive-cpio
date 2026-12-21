@@ -2,6 +2,16 @@
 
 All notable changes to `k-archive-cpio` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `is_cpio_newc` to check the 6-byte `070701` magic and minimum header length.
+- `encode_record` and `encode_trailer` to serialize 4-byte-aligned SVR4 newc records.
+- `extract_data` to parse a record and extract its payload bytes.
+
+### Changed
+- Inlined `parse_record`, replaced `starts_with`/`find` with direct byte checks.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
