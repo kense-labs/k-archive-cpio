@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `98da87753f6d2f0d8ad78dcefff1cec4ea5e5692`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `8c9b0b0f4b1278ffea0f29ed443dcce65f2d4ad2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SVR4 newc (070701) CPIO 归档记录解析器，解码 110 字节 ASCII-hex 头、4 字节对齐填充、TRAILER!!! 哨兵与路径穿越防护。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 5 个，为假的有 27 个。
 - 输入边界为覆盖合法 newc 记录、TRAILER 哨兵、非法魔数、越界路径与截断载荷共 24 组样本。
