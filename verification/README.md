@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `8c9b0b0f4b1278ffea0f29ed443dcce65f2d4ad2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1c563807e1d079fd58785beec946f2eb4e7d4820`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SVR4 newc (070701) CPIO 归档记录解析器，解码 110 字节 ASCII-hex 头、4 字节对齐填充、TRAILER!!! 哨兵与路径穿越防护。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 5 个，为假的有 27 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 6 个，为假的有 27 个。
 - 输入边界为覆盖合法 newc 记录、TRAILER 哨兵、非法魔数、越界路径与截断载荷共 24 组样本。
-- 契约文件 SHA-256 为 `90120a16b357d08abb1110b2753f1ab50305023a0e30ce01072bff849dfd2750`。
+- 契约文件 SHA-256 为 `12a33af853d998bded480289965f3e549d885bf34d3f36e62809178809453139`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if find(name, "..") >= 0 || name[0] == 47 {` 改为 `if find(name, "..") >= 0 && name[0] == 47 {` 后，第 25 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if name[0] == 47 || archive_cpio_core::has_dotdot(name) {` 改为 `if name[0] == 47 && archive_cpio_core::has_dotdot(name) {` 后，第 25 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
